@@ -10,7 +10,7 @@ def main():
 
     width = 6
 
-    # 3. Create the Header Row
+    # pad with width for formatting
     header = f"{'TM':<{width}}"
     for team in teams:
         header += f"{team:>{width}}"
@@ -18,20 +18,21 @@ def main():
     print(header)
     print("-" * len(header))
 
-    # 4. Generate each row
     for team_a in teams:
-        # Start row with the Team Name
+        # build each row, starting with team name
         row_str = f"{team_a:<{width}}"
         
         for team_b in teams:
+            # in the case of same team, put --
             if team_a == team_b:
-                # Diagonal: Team vs itself
                 val = "--"
             else:
-                # Get record, default to 0-0 if missing
+                # get win-loss record against the team, if existing, else 0-0
                 record = data.get(team_a, {}).get(team_b, {'W': 0, 'L': 0})
+                # extract only wins
                 val = f"{record['W']}"
             
+            # append to the row string with correct padding
             row_str += f"{val:>{width}}"
         
         print(row_str)
